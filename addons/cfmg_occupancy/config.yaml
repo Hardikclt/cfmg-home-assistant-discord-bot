@@ -1,0 +1,54 @@
+name: Home Assistant Discord Bot
+version: "1.0.25"
+slug: cfmg_occupancy
+description: Discord bot for occupancy, laser status, member welcomes, printer sign-in, guild points, and an equipment wishlist
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: auto
+init: true
+homeassistant: "2026.10.0"
+homeassistant_api: true
+watchdog: "http://[HOST]:8099/health"
+options:
+  discord_token: ""
+  guild_id: ""
+  command_channel_id: ""
+  allowed_role_ids: []
+  allowed_category_ids: []
+  admin_role_ids: []
+  printer_login_role_ids: []
+  printer_login_viewer_role_ids: []
+  printer_login_user_ids: []
+  welcome_channel_id: ""
+  occupancy_entity_id: ""
+  laser_camera_entity_id: ""
+  laser_room_key: ""
+  laser_panel_calibration: ""
+  bambu_login_enabled: false
+  bambu_totp_setup_key: ""
+schema:
+  discord_token: password
+  guild_id: str
+  command_channel_id: str
+  allowed_role_ids:
+    - str
+  allowed_category_ids:
+    - str
+  admin_role_ids:
+    - str
+  printer_login_role_ids:
+    - str
+  printer_login_viewer_role_ids:
+    - str
+  printer_login_user_ids:
+    - str
+  welcome_channel_id: str?
+  occupancy_entity_id: str?
+  laser_camera_entity_id: str?
+  laser_room_key: str?
+  laser_panel_calibration: str?
+  bambu_login_enabled: bool
+  bambu_totp_setup_key: password?
+

@@ -1,0 +1,13 @@
+/.venv/
+/data/
+/backups/
+options.json
+.env
+.env.*
+secrets.yaml
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+.pytest_cache/
+.ruff_cache/
