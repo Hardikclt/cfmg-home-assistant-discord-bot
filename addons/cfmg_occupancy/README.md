@@ -2,9 +2,23 @@
 
 Run `/help` in the configured command channel to see commands and options. The bot registers commands in one Discord server and accepts them in one channel. Threads have their own channel IDs and are outside that scope. The command picker may show the commands elsewhere in the server.
 
+## Configure your own settings
+
+Open the installed app's **Configuration** tab in Home Assistant. Fill in all three fields with your Discord application's bot token, your Discord server ID, and the ID of your command text channel. Use the existing fields if you edit the options in YAML, with quotes around the IDs.
+
+```yaml
+discord_token: ""
+guild_id: ""
+command_channel_id: ""
+```
+
+Home Assistant stores these settings for your installation. Keep your tokens, printer setup keys, server and channel IDs, and other private values out of the repository's `config.yaml` and Git commits. [Home Assistant app options](https://contributors.home-assistant.io/apps/guides/options/)
+
+Leave unused feature settings at their defaults. To enable a feature, use the channel and role IDs from your Discord server, the entities and camera calibration from your Home Assistant installation, or the setup key for your own printer account, as applicable.
+
 ## Discord setup
 
-1. Create a Discord application and open its **Bot** settings. Copy the bot token directly to the app's `discord_token` setting in Home Assistant. Keep the token in app configuration and protect app backups.
+1. Create a Discord application and open its **Bot** settings. Copy the bot token directly to the app's `discord_token` setting in Home Assistant. Protect app backups since they can contain local settings.
 2. Enable **Server Members Intent** on the **Bot** page for member events and member lookup. Leave **Message Content Intent** disabled. Leave the **Interactions Endpoint URL** empty so Discord delivers commands over the Gateway. [Discord bot setup](https://docs.discord.com/developers/quick-start/getting-started)
 3. Under **Installation**, use **Guild Install** with the `bot` and `applications.commands` scopes. Give the bot **View Channel** and **Send Messages** in the command channel and any configured welcome channel.
 4. Turn on Developer Mode in Discord. Copy the server ID to `guild_id` and the text channel ID to `command_channel_id` in the app's configuration. Enter IDs as strings, including individual role and category IDs.
